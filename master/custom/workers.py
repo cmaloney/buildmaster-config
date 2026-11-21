@@ -257,12 +257,16 @@ def get_workers(settings):
             tags=['linux', 'unix', 'ubuntu', 'riscv64'],
             branches=BRANCHES.only_since(3, 12),
             parallel_tests=4,
+            # Network tests hang until INTERNET_TIMEOUT (~21 min per build)
+            exclude_test_resources=['urlfetch', 'network'],
         ),
         cpw(
             name="rise-riscv64-3",
             tags=['linux', 'unix', 'ubuntu', 'riscv64'],
             branches=BRANCHES.only_since(3, 12),
             parallel_tests=4,
+            # Network tests hang until INTERNET_TIMEOUT (~21 min per build)
+            exclude_test_resources=['urlfetch', 'network'],
         ),
         cpw(
             name="rise-riscv64-4",
